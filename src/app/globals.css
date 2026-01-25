@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-rgb: 243, 244, 246;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+}
+
+/* Display font for headers */
+h1, h2, h3, .font-display {
+  font-family: var(--font-oswald), system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Smooth transitions for interactive elements */
+button, a, input, select, .transition-smooth {
+  transition: all 0.15s ease-out;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Button press effect */
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #FFB81C;
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* Custom marker styles */
+.stadium-marker {
+  background: #C8102E;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stadium-marker.selected {
+  background: #041E42;
+  border-color: #FFB81C;
+}
+
+.stadium-marker.on-route {
+  background: #FFB81C;
+  border-color: #041E42;
+}
+
+/* Route line */
+.route-line {
+  stroke: #C8102E;
+  stroke-width: 3;
+  stroke-dasharray: 10, 5;
+}
+
+/* Popup styles */
+.leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 200px;
+}
+
+/* Level badges */
+.level-badge {
+  @apply inline-block px-2 py-0.5 rounded text-xs font-semibold;
+}
+
+.level-badge.triple-a {
+  @apply bg-purple-100 text-purple-800;
+}
+
+.level-badge.double-a {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.level-badge.high-a {
+  @apply bg-green-100 text-green-800;
+}
+
+.level-badge.single-a {
+  @apply bg-orange-100 text-orange-800;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
